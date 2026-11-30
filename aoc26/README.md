@@ -7,8 +7,9 @@ the [ksplang](https://esolangs.org/wiki/Ksplang) programming language.
 The rules of the game:
 
 - create a ksplang program without access to the input (no solving during ksplang gen)
-    - the program should support any valid inputs of any size (reasonable 32-bit-ish size, at least)
-      - no cheating with static size arrays etc.
+    - the program should support any valid inputs of any size
+      - reasonable 32-bit-ish size, at least
+      - basically no cheating with static size arrays etc.
 - run a ksplang interpreter with this program, optionally in text mode
 - output is submitted directly with no post-processing
 - no LLMs (would be no fun)
