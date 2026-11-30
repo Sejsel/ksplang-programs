@@ -18,6 +18,7 @@ It's written mainly in Kotlin, it has pretty nice DSLs for this.
 ## Table of contents
 ... or rather a bullet list of contents, really.
 
+- [Advent of Code 2026](aoc26/) - **NEW:** solutions to Advent of Code 2026
 - [Advent of Code 2025](aoc25/) - solutions to Advent of Code 2025 (7/12 days)
 - [Advent of Code 2024](aoc24/) - solutions to Advent of Code 2024 (8.5/24 days)
 - [wasm2ksplang](/wasm2ksplang) - a full-blown WASM → ksplang translation; can run the Rust ksplang interpreter in ksplang
