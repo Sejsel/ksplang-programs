@@ -28,7 +28,7 @@ We have multiple interpreters:
 | Day 1 - part 1 | [4055](/aoc26/ksplang/1-1.ksplang) ([gen](/aoc26/src/main/kotlin/cz/sejsel/ksplang/aoc/days/pure/Day1.kt)) | 4145.33 ms | 290.67 ms | 270.33 ms |
 | Day 1 - part 2 | [4178](/aoc26/ksplang/1-2.ksplang) ([gen](/aoc26/src/main/kotlin/cz/sejsel/ksplang/aoc/days/pure/Day1.kt)) | 4238.67 ms | 300.33 ms | 268.67 ms |
 | Day 2 - part 1 | [11560](/aoc26/ksplang/2-1.ksplang) ([gen](/aoc26/src/main/kotlin/cz/sejsel/ksplang/aoc/days/pure/Day2.kt)) | 52.00 ms | 72.67 ms | 64.33 ms |
-| Day 2 - part 2 | [8108](/aoc26/ksplang/2-2.ksplang) ([gen](/aoc26/src/main/kotlin/cz/sejsel/ksplang/aoc/days/pure/Day2.kt)) | 41.33 ms | 73.67 ms | 71.33 ms |
+| Day 2 - part 2 | [7935](/aoc26/ksplang/2-2.ksplang) ([gen](/aoc26/src/main/kotlin/cz/sejsel/ksplang/aoc/days/pure/Day2.kt)) | 45.00 ms | 74.67 ms | 71.67 ms |
 
 ## Journal
 

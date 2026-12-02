@@ -1052,54 +1052,6 @@ pop
     CS ++
   lroll
  brz pop pop pop2 pop2 pop2
-  CS CS lensum ++ CS lensum CS ++ funkcia
-    CS CS lensum
-  u
-  CS CS lensum CS funkcia
- CS ++ CS qeq u
-  CS CS lensum CS funkcia ++
-   CS ++ CS ++ funkcia
- lroll
-  CS CS lensum ++ CS lensum CS ++ funkcia
-    CS CS lensum
-  u
-  CS CS lensum CS funkcia
- CS ++ CS qeq u
-  CS CS lensum CS funkcia ++
-   CS ++ CS ++ funkcia
- lroll
-  CS CS lensum ++ CS lensum CS ++ funkcia
-    CS CS lensum
-  u
-  CS CS lensum CS funkcia
- CS ++ CS qeq u
-  CS CS lensum CS funkcia ++
-   CS ++ CS ++ funkcia
- lroll
-  CS CS lensum ++ CS lensum CS ++ funkcia
-    CS CS lensum
-  u
-  CS CS lensum CS funkcia
- CS ++ CS qeq u
-  CS CS lensum CS funkcia ++
-   CS ++ CS ++ funkcia
- lroll
-  CS CS lensum ++ CS lensum CS ++ funkcia
-    CS CS lensum
-  u
-  CS CS lensum CS funkcia
- CS ++ CS qeq u
-  CS CS lensum CS funkcia ++
-   CS ++ CS ++ funkcia
- lroll
-  CS CS lensum ++ CS lensum CS ++ funkcia
-    CS CS lensum
-  u
-  CS CS lensum CS funkcia
- CS ++ CS qeq u
-  CS CS lensum CS funkcia ++
-   CS ++ CS ++ funkcia
- lroll
   CS CS lensum CS funkcia
  u
   CS CS lensum CS funkcia
@@ -1110,7 +1062,12 @@ pop
  u
   CS CS lensum CS funkcia
  u
-++
+  CS CS lensum ++ CS lensum CS ++ funkcia
+    CS CS lensum
+  u
+ CS CS lensum ++ CS CS CS % qeq CS ++ ++ bitshift ++ ++ ++
+   CS CS rem
+ u
    CS CS lensum CS funkcia
    CS CS pop pop
     CS CS lensum CS funkcia
@@ -1149,7 +1106,7 @@ pop
      CS CS lensum CS funkcia ++
       CS ++
     lroll
-    CS CS lensum CS funkcia ++ praise CS d bitshift ++ and pop2 CS funkcia CS CS lensum funkcia
+    CS CS lensum CS funkcia ++ praise qeq qeq qeq pop2 ++ CS funkcia CS funkcia CS funkcia CS funkcia ++ ++ ++ ++
        CS CS lensum CS funkcia ++
       CS ++
     lroll
@@ -1199,7 +1156,7 @@ pop
      CS CS lensum CS funkcia ++
       CS ++
     lroll
-    CS CS lensum CS funkcia ++ praise qeq qeq pop bitshift rem funkcia CS funkcia CS ++ CS lensum bitshift
+    CS CS lensum CS funkcia ++ praise qeq qeq pop2 pop2 funkcia pop2 ++ CS CS lensum bitshift ++ ++ ++
        CS CS lensum CS funkcia ++
       CS ++
     lroll
@@ -1217,7 +1174,7 @@ pop
     CS CS lensum CS funkcia
    CS ++ u
   CS j ++ CS bulkxor
-  CS CS lensum CS funkcia ++ praise qeq qeq gcd pop2 pop2 bitshift ++ CS ++ funkcia ++ CS CS gcd bitshift
+  CS CS lensum CS funkcia ++ praise qeq pop pop2 pop2 funkcia funkcia funkcia pop2 ++ ++ CS CS lensum bitshift
      CS CS lensum CS funkcia ++
     CS ++
   lroll

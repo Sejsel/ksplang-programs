@@ -118,15 +118,13 @@ fun day2Part2() = buildComplexFunction("day2Part2") {
     }
 
     // pattern is always repeat self until exhausted, then go to value 5 away,
-    // which reduces to (sum of #occurences*6 - 1) + 1, the +1 coming from us already standing on top of the first value
-    repeat(6) {
-        mul(6)
-        dec()
-        roll(6, 1)
-    }
+    // which reduces to (sum of count(letter)*6 - 1) + 1, the +1 coming from us already standing on top of the first value
+    // which can be simplified as sum(counts)*6-5
     repeat(5) {
         add()
     }
-    inc()
+    mul(6)
+    push(-5)
+    add()
     leaveTop()
 }
