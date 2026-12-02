@@ -71,6 +71,7 @@ sealed interface Block {
         addChild(REM)
     }
 
+    /** Signature: `value bits -> value<<bits` */
     fun bitshift() {
         addChild(bitshift)
     }
