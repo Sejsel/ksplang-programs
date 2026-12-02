@@ -1,5 +1,5 @@
 [versions]
-kotest = "6.1.4"
+kotest = "6.2.7"
 chicory = "1.4.0"
 arrow = "2.1.0"
 kotlin = "2.2.0"
@@ -15,6 +15,7 @@ kotlinx-benchmark = "0.4.14"
 mockk = { module = "io.mockk:mockk", version.ref = "mockk" }
 kotest-assertions-core = { module = "io.kotest:kotest-assertions-core", version.ref = "kotest" }
 kotest-framework-engine = { module ="io.kotest:kotest-framework-engine", version.ref = "kotest" }
+kotest-runner-junit5 = { module = "io.kotest:kotest-runner-junit5", version.ref = "kotest" }
 kotest-property = { module = "io.kotest:kotest-property", version.ref = "kotest" }
 guava = { module = "com.google.guava:guava", version = "33.4.0-jre" }
 arrow = { module = "io.arrow-kt:arrow-core", version.ref = "arrow" }

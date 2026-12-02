@@ -17,10 +17,12 @@ dependencies {
 
     testImplementation(libs.kotest.framework.engine)
     testImplementation(libs.kotest.assertions.core)
+    testImplementation(libs.kotest.runner.junit5)
     testImplementation(project(":interpreter"))
 }
 
 tasks.withType<Test>().configureEach {
+    useJUnitPlatform()
     logger.lifecycle("UP-TO-DATE check for $name is disabled, forcing it to run.")
     outputs.upToDateWhen { false }
 }
