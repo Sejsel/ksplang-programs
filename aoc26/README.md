@@ -23,13 +23,10 @@ We have multiple interpreters:
 
 ### Progress table
 
-> [!NOTE]
-> I need to update my KsplangJIT, expect changes.
-
-| Program | Instructions | ksplang | KsplangJIT | KsplangJIT no tracing |
+| Program | Instructions | ksplang | KsplangJIT 565e8cc | KsplangJIT 565e8cc no tracing |
 | --- | ---: | ---: | ---: | ---: |
-| Day 1 - part 1 | [4055](/aoc26/ksplang/1-1.ksplang) ([gen](/aoc26/src/main/kotlin/cz/sejsel/ksplang/aoc/days/pure/Day1.kt)) | 4294.00 ms | 311.67 ms | 286.67 ms |
-| Day 1 - part 2 | [4178](/aoc26/ksplang/1-2.ksplang) ([gen](/aoc26/src/main/kotlin/cz/sejsel/ksplang/aoc/days/pure/Day1.kt)) | 4323.00 ms | 313.00 ms | 283.00 ms |
+| Day 1 - part 1 | [4055](/aoc26/ksplang/1-1.ksplang) ([gen](/aoc26/src/main/kotlin/cz/sejsel/ksplang/aoc/days/pure/Day1.kt)) | 4145.33 ms | 290.67 ms | 270.33 ms |
+| Day 1 - part 2 | [4178](/aoc26/ksplang/1-2.ksplang) ([gen](/aoc26/src/main/kotlin/cz/sejsel/ksplang/aoc/days/pure/Day1.kt)) | 4238.67 ms | 300.33 ms | 268.67 ms |
 
 ## Journal
 

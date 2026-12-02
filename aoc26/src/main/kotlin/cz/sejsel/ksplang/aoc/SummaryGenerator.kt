@@ -9,17 +9,17 @@ fun main() {
         add(KsplangInterpreter("ksplang", "ksplang", optimize = false))
         add(
             KsplangInterpreter(
-                "KsplangJIT", "../exyi-ksplang/target/release/ksplang-cli", optimize = true, envVariables = mapOf(
+                "KsplangJIT 565e8cc", "../exyi-ksplang/target/release/ksplang-cli", optimize = true, envVariables = mapOf(
                     "KSPLANGJIT_VERBOSITY" to "0",
-                    "KSPLANGJIT_TRIGGER_COUNT" to "500",
+                    //"KSPLANGJIT_TRIGGER_COUNT" to "500",
                 )
             )
         )
         add(
             KsplangInterpreter(
-                "KsplangJIT no tracing", "../exyi-ksplang/target/release/ksplang-cli", optimize = true, envVariables = mapOf(
+                "KsplangJIT 565e8cc no tracing", "../exyi-ksplang/target/release/ksplang-cli", optimize = true, envVariables = mapOf(
                     "KSPLANGJIT_VERBOSITY" to "0",
-                    "KSPLANGJIT_TRIGGER_COUNT" to "500",
+                    //"KSPLANGJIT_TRIGGER_COUNT" to "500",
                     "KSPLANGJIT_TRACE_LIMIT" to "0"
                 )
             )
