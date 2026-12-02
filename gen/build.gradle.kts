@@ -2,6 +2,7 @@ plugins {
     alias(libs.plugins.kotlin.jvm)
     alias(libs.plugins.kotlinx.serialization)
     alias(libs.plugins.kotest)
+    alias(libs.plugins.ksp)
 }
 
 repositories {
@@ -18,6 +19,12 @@ dependencies {
     testImplementation(libs.kotest.assertions.core)
     testImplementation(project(":interpreter"))
 }
+
+tasks.withType<Test>().configureEach {
+    logger.lifecycle("UP-TO-DATE check for $name is disabled, forcing it to run.")
+    outputs.upToDateWhen { false }
+}
+
 
 kotlin {
     jvmToolchain(21)
