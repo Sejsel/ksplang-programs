@@ -27,7 +27,8 @@ We have multiple interpreters:
 | --- | ---: | ---: | ---: | ---: |
 | Day 1 - part 1 | [4055](/aoc26/ksplang/1-1.ksplang) ([gen](/aoc26/src/main/kotlin/cz/sejsel/ksplang/aoc/days/pure/Day1.kt)) | 4145.33 ms | 290.67 ms | 270.33 ms |
 | Day 1 - part 2 | [4178](/aoc26/ksplang/1-2.ksplang) ([gen](/aoc26/src/main/kotlin/cz/sejsel/ksplang/aoc/days/pure/Day1.kt)) | 4238.67 ms | 300.33 ms | 268.67 ms |
-| Day 2 - part 1 | [11680](/aoc26/ksplang/2-1.ksplang) ([gen](/aoc26/src/main/kotlin/cz/sejsel/ksplang/aoc/days/pure/Day2.kt)) | 50.00 ms | 78.67 ms | 76.00 ms |
+| Day 2 - part 1 | [11560](/aoc26/ksplang/2-1.ksplang) ([gen](/aoc26/src/main/kotlin/cz/sejsel/ksplang/aoc/days/pure/Day2.kt)) | 52.00 ms | 72.67 ms | 64.33 ms |
+| Day 2 - part 2 | [8108](/aoc26/ksplang/2-2.ksplang) ([gen](/aoc26/src/main/kotlin/cz/sejsel/ksplang/aoc/days/pure/Day2.kt)) | 41.33 ms | 73.67 ms | 71.33 ms |
 
 ## Journal
 
@@ -43,4 +44,8 @@ Decided to keep it simple for now, just using my "stdlib" and loops, nothing fan
 
 ### Day 2
 
-Still fairly simple. Went for some very inefficient code (multiple traversals, ...) and yet this is super fast to finish, the input is short.
+Still fairly simple. Went for some very inefficient code (multiple traversals, ...) and yet this is super fast to finish, the input is short. At least I got to extend the stdlib with a nice replace function on slices.
+
+Unusual part 2 which seemed much simpler than part 1.
+
+I think tomorrow will be the time to break out the auto stack tracking mode again.
