@@ -28,7 +28,8 @@ We have multiple interpreters:
 
 | Program | Instructions | ksplang | KsplangJIT | KsplangJIT no tracing |
 | --- | ---: | ---: | ---: | ---: |
-| Day 1 - part 1 | [4055](/aoc26/ksplang/1-1.ksplang) ([gen](/aoc26/src/main/kotlin/cz/sejsel/ksplang/aoc/days/pure/Day1.kt)) | 4198.67 ms | 308.33 ms | 282.33 ms |
+| Day 1 - part 1 | [4055](/aoc26/ksplang/1-1.ksplang) ([gen](/aoc26/src/main/kotlin/cz/sejsel/ksplang/aoc/days/pure/Day1.kt)) | 4294.00 ms | 311.67 ms | 286.67 ms |
+| Day 1 - part 2 | [4178](/aoc26/ksplang/1-2.ksplang) ([gen](/aoc26/src/main/kotlin/cz/sejsel/ksplang/aoc/days/pure/Day1.kt)) | 4323.00 ms | 313.00 ms | 283.00 ms |
 
 ## Journal
 

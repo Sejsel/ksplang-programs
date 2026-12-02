@@ -3,10 +3,7 @@ package cz.sejsel.ksplang.aoc.days.pure
 import cz.sejsel.ksplang.builder.KsplangBuilder
 import cz.sejsel.ksplang.dsl.core.Block
 import cz.sejsel.ksplang.dsl.core.ComplexBlock
-import cz.sejsel.ksplang.dsl.core.SimpleBlock
 import cz.sejsel.ksplang.dsl.core.buildComplexFunction
-import cz.sejsel.ksplang.dsl.core.buildFunction
-import cz.sejsel.ksplang.dsl.core.doWhileNonNegative
 import cz.sejsel.ksplang.dsl.core.doWhileNonZero
 import cz.sejsel.ksplang.dsl.core.ifZero
 import cz.sejsel.ksplang.dsl.core.otherwise
@@ -20,22 +17,20 @@ import java.io.File
 // https://adventofcode.com/2026/day/1
 fun main() {
     val builder = KsplangBuilder()
-    val program = builder.buildAnnotated(day1Part1())
+    val program = builder.buildAnnotated(day1(invertSort = false))
     File("aoc26/ksplang/1-1.ksplang").writeText(program.toRunnableProgram())
     File("aoc26/ksplang/1-1.ksplang.json").writeText(program.toAnnotatedTreeJson())
     println("Generated program for day 1 part 1")
-    /*
-    val program2 = builder.buildAnnotated(day1Part2())
-    File("aoc25/ksplang/1-2.ksplang").writeText(program2.toRunnableProgram())
-    File("aoc25/ksplang/1-2.ksplang.json").writeText(program2.toAnnotatedTreeJson())
+    val program2 = builder.buildAnnotated(day1(invertSort = true))
+    File("aoc26/ksplang/1-2.ksplang").writeText(program2.toRunnableProgram())
+    File("aoc26/ksplang/1-2.ksplang.json").writeText(program2.toAnnotatedTreeJson())
     println("Generated program for day 1 part 2")
-    */
 }
 
 /**
  *  Numeric input, numeric output
  */
-fun day1Part1() = buildComplexFunction("day1") {
+fun day1(invertSort: Boolean) = buildComplexFunction("day1") {
     // [input]
     stacklen()
     // [input] input_len
@@ -102,6 +97,13 @@ fun day1Part1() = buildComplexFunction("day1") {
         dup()
         yoinkDestructive()
         // [input] [histogram] max input_len i input_len+i histogram[i]
+        if (invertSort) {
+            ifZero(popChecked = false) { } otherwise {
+                push(2147483648)
+                swap2()
+                sub()
+            }
+        }
         push(32)
         bitshift()
         // [input] [histogram] max input_len i input_len+i histogram[i]<<32
@@ -132,13 +134,13 @@ fun day1Part1() = buildComplexFunction("day1") {
     sort()
     // [values] top6 top5 top4 top3 top2 top1
     decode()
-    // [values] top6 top5 top4 top3 top2 top1_decoded
+    // [values] top3 top2 top1_decoded
     swap2()
-    // [values] top6 top5 top4 top3 top1_decode top2
+    // [values] top3 top1_decode top2
     decode()
-    // [values] top6 top5 top4 top3 top1_decode top2_decoded
+    // [values] top3 top1_decode top2_decoded
     roll(3, -1)
-    // [values] top6 top5 top4 top1_decode top2_decoded top3
+    // [values] top1_decode top2_decoded top3
     decode()
     mul()
     mul()
