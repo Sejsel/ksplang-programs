@@ -26,7 +26,7 @@ fun main() {
         )
     }
 
-    val results = runBenchmarks(ksplangs, enableKotlin = false, Programs, ::AoC25Solutions)
+    val results = runBenchmarks(ksplangs, enableKotlin = false, Programs, ::AoC26Solutions)
     val markdown = toEnrichedMarkdown(results, Programs.allAoCPrograms())
     println(markdown)
 }
@@ -77,9 +77,9 @@ fun toEnrichedMarkdown(
                         // Link Instructions column to ksplang file
                         if (program != null) {
                             val links = program.sourceFilenames.entries.joinToString(", ") { (name, filename) ->
-                                "[$name](/aoc25/${filename})"
+                                "[$name](/aoc26/${filename})"
                             }
-                            "[$formatted](/aoc25/ksplang/${program.ksplangFilename}) ($links)"
+                            "[$formatted](/aoc26/ksplang/${program.ksplangFilename}) ($links)"
                         } else {
                             formatted
                         }

@@ -18,8 +18,9 @@ object Programs : ProgramList {
     val day1Part1 = AoCBenchmarkProgram(
         name = "Day 1 - part 1",
         lazyProgram = measuredLazy { builder.build(day1Part1()) },
-        inputStack = loadInput(1).map { it.code.toLong() },
-        expectedResult = TODO(),
+        inputStack = loadInput(1).split("\\s+".toRegex()).filter { it.isNotBlank() }
+            .map { it.toLong() }, // numeric input
+        expectedResult = listOf(125968030),
         runs = 3,
         ksplangFilename = "1-1.ksplang",
         sourceFilenames = mapOf("gen" to "src/main/kotlin/cz/sejsel/ksplang/aoc/days/pure/Day1.kt"),
@@ -47,7 +48,7 @@ object Programs : ProgramList {
     override fun allPrograms() = allAoCPrograms().map { it.toBenchmarkProgram() }
 }
 
-class AoC25Solutions(override val runner: RustKsplangRunner) : Benchmarks {
+class AoC26Solutions(override val runner: RustKsplangRunner) : Benchmarks {
     override val allBenchmarks = Programs.allAoCPrograms().map { it.toRustBenchmark() }
 }
 

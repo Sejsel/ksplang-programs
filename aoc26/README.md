@@ -23,10 +23,21 @@ We have multiple interpreters:
 
 ### Progress table
 
-*nothing yet.*
+> [!NOTE]
+> I need to update my KsplangJIT, expect changes.
+
+| Program | Instructions | ksplang | KsplangJIT | KsplangJIT no tracing |
+| --- | ---: | ---: | ---: | ---: |
+| Day 1 - part 1 | [4055](/aoc26/ksplang/1-1.ksplang) ([gen](/aoc26/src/main/kotlin/cz/sejsel/ksplang/aoc/days/pure/Day1.kt)) | 4198.67 ms | 308.33 ms | 282.33 ms |
 
 ## Journal
 
 After not finishing all tasks [last year](../aoc25), or the [year before](../aoc24) because of not having enough time,
 surely this year will go better. I believe. And then I will return and do the previous years. Surely. Nothing can go
 wrong with this plan, right?
+
+### Day 1
+
+Well, did not have much time for solving it today. Starting great. But hey, finished at least something before the next task came out.
+
+Decided to keep it simple for now, just using my "stdlib" and loops, nothing fancier yet.
