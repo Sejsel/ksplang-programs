@@ -157,3 +157,37 @@ class FindMaxSliceTests : FunSpec({
         runner.run(program, listOf(1, 5, 3, 4, 5, 6, 0, 0)) shouldContainExactly listOf(1, 5, 3, 4, 5, 6, Long.MIN_VALUE)
     }
 })
+
+class ReplaceInSliceTests : FunSpec({
+    val runner = DefaultKsplangRunner()
+    val builder = KsplangBuilder()
+    val program = builder.build(buildComplexFunction { replaceInSlice() })
+
+    test("replaceInSlice slice replaces 2->8, len 3") {
+        runner.run(program, listOf(1, 2, 3, 4, 5, 6, 0, 3, 2, 8)) shouldContainExactly listOf(1, 8, 3, 4, 5, 6)
+    }
+
+    test("replaceInSlice slice no replace") {
+        runner.run(program, listOf(1, 2, 3, 4, 5, 6, 0, 3, 8, 4)) shouldContainExactly listOf(1, 2, 3, 4, 5, 6)
+    }
+
+    test("replaceInSlice empty slice") {
+        runner.run(program, listOf(1, 2, 3, 4, 5, 6, 2, 0, 3, 4)) shouldContainExactly listOf(1, 2, 3, 4, 5, 6)
+    }
+
+    test("replaceInSlice slice does not replace before") {
+        runner.run(program, listOf(1, 2, 3, 4, 5, 6, 2, 3, 2, 8)) shouldContainExactly listOf(1, 2, 3, 4, 5, 6)
+    }
+
+    test("replaceInSlice slice does not replace after") {
+        runner.run(program, listOf(1, 2, 3, 4, 5, 6, 0, 2, 3, 8)) shouldContainExactly listOf(1, 2, 3, 4, 5, 6)
+    }
+
+    test("replaceInSlice replaces last") {
+        runner.run(program, listOf(1, 2, 3, 4, 5, 6, 0, 2, 2, 8)) shouldContainExactly listOf(1, 8, 3, 4, 5, 6)
+    }
+
+    test("replaceInSlice replaces first") {
+        runner.run(program, listOf(1, 2, 3, 4, 5, 6, 0, 2, 1, 8)) shouldContainExactly listOf(8, 2, 3, 4, 5, 6)
+    }
+})

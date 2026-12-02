@@ -27,6 +27,7 @@ We have multiple interpreters:
 | --- | ---: | ---: | ---: | ---: |
 | Day 1 - part 1 | [4055](/aoc26/ksplang/1-1.ksplang) ([gen](/aoc26/src/main/kotlin/cz/sejsel/ksplang/aoc/days/pure/Day1.kt)) | 4145.33 ms | 290.67 ms | 270.33 ms |
 | Day 1 - part 2 | [4178](/aoc26/ksplang/1-2.ksplang) ([gen](/aoc26/src/main/kotlin/cz/sejsel/ksplang/aoc/days/pure/Day1.kt)) | 4238.67 ms | 300.33 ms | 268.67 ms |
+| Day 2 - part 1 | [11680](/aoc26/ksplang/2-1.ksplang) ([gen](/aoc26/src/main/kotlin/cz/sejsel/ksplang/aoc/days/pure/Day2.kt)) | 50.00 ms | 78.67 ms | 76.00 ms |
 
 ## Journal
 
@@ -39,3 +40,7 @@ wrong with this plan, right?
 Well, did not have much time for solving it today. Starting great. But hey, finished at least something before the next task came out.
 
 Decided to keep it simple for now, just using my "stdlib" and loops, nothing fancier yet.
+
+### Day 2
+
+Still fairly simple. Went for some very inefficient code (multiple traversals, ...) and yet this is super fast to finish, the input is short.

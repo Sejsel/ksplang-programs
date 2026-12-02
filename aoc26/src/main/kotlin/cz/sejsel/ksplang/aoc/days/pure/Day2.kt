@@ -4,7 +4,9 @@ import cz.sejsel.ksplang.builder.KsplangBuilder
 import cz.sejsel.ksplang.dsl.core.Block
 import cz.sejsel.ksplang.dsl.core.ComplexBlock
 import cz.sejsel.ksplang.dsl.core.buildComplexFunction
+import cz.sejsel.ksplang.dsl.core.doWhileNonNegative
 import cz.sejsel.ksplang.dsl.core.doWhileNonZero
+import cz.sejsel.ksplang.dsl.core.doWhileZero
 import cz.sejsel.ksplang.dsl.core.ifZero
 import cz.sejsel.ksplang.dsl.core.otherwise
 import cz.sejsel.ksplang.std.*
@@ -31,4 +33,71 @@ fun main() {
  *  Text input, numeric output
  */
 fun day2() = buildComplexFunction("day2") {
+    pop() // remove newline
+
+    // [input]
+    stacklen()
+    // [input] stacklen
+    dup()
+    // [input] stacklen
+
+    // remap letters to characters
+    for ((letter, num) in mapOf('r' to 0, 'o' to 1, 'y' to 2, 'g' to 3, 'b' to 4, 'v' to 5)) {
+        // [input] stacklen
+        dup()
+        push(0)
+        swap2()
+        // [input] stacklen 0 stacklen
+        push(letter.code)
+        push(num)
+        // [input] stacklen 0 stacklen letter number
+        replaceInSlice()
+        // [input] stacklen
+    }
+
+    // add a leading 0 (initial position)
+    pushManyBottom(0, 1)
+
+    push(0)
+    push(0)
+    // [input] stacklen 0 0
+    // [input] stacklen result pos
+
+    doWhileNonZero {
+        // [input] stacklen result pos
+        dup()
+        yoink()
+        // [input] stacklen result pos input[pos]
+        dupSecond()
+        inc()
+        yoink()
+        // [input] stacklen result pos input[pos] input[pos+1]
+        swap2()
+        sub()
+        // [input] stacklen result pos input[pos-1]-input[pos]
+        push(6)
+        swap2()
+        modulo()
+        // [input] stacklen result pos input[pos-1]-input[pos]%6
+        ifZero {
+            add(6)
+        }
+        // [input] stacklen result pos distance
+        roll(3, -1)
+        // [input] stacklen pos distance result
+        add()
+        // [input] stacklen pos distance+result
+        swap2()
+        // [input] stacklen distance+result pos
+        inc()
+        // [input] stacklen distance+result pos+1
+        dupThird()
+        dupSecond()
+        // [input] stacklen distance+result pos+1 stacklen pos+1
+        subabs()
+        // [input] stacklen distance+result pos+1 |pos+1-stacklen|
+    }
+    // [input] stacklen distance+result 0
+    pop()
+    leaveTop()
 }

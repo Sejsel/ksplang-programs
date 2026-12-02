@@ -120,6 +120,41 @@ fun ComplexBlock.yoink(): ComplexFunction = complexFunction("yoink") {
 }
 
 /**
+ * Yoinks a value from the specified static index in the stack (inverse of [yeet]). Does not destroy the value.
+ *
+ * Fairly expensive, if the value can be destroyed, use [yoinkDestructive] instead
+ *
+ * Signature: ``` -> s[n]; s[n] stays s[n]```
+ */
+fun ComplexBlock.yoink(k: Int): ComplexFunction = yoink(k.toLong())
+
+/**
+ * Yoinks a value from the specified static index in the stack (inverse of [yeet]). Does not destroy the value.
+ *
+ * Fairly expensive, if the value can be destroyed, use [yoinkDestructive] instead
+ *
+ * Signature: ``` -> s[n]; s[n] stays s[n]```
+ */
+fun ComplexBlock.yoink(k: Long): ComplexFunction = complexFunction("yoink($k)") {
+    // We need to push something there temporarily,
+    // so we just use CS as that is efficient.
+    CS()
+    // CS(top)
+    push(k)
+    // CS(top) k
+    swap()
+    // s[k];          s[k] = CS(top)
+    dup()
+    // s[k] s[k]
+    push(k)
+    // s[k] s[k] k
+    swap()
+    // s[k] CS(n);    s[k] = original s[k]
+    pop()
+    // s[k]
+}
+
+/**
  * Yoinks a value from the specified index in the stack (inverse of [yeet]). Destroys the value
  * (leaves a random value in its place - the digit sum of the index).
  *

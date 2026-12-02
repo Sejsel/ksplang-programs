@@ -33,6 +33,26 @@ object Programs : ProgramList {
         ksplangFilename = "1-2.ksplang",
         sourceFilenames = mapOf("gen" to "src/main/kotlin/cz/sejsel/ksplang/aoc/days/pure/Day1.kt"),
     )
+    val day2Part1 = AoCBenchmarkProgram(
+        name = "Day 2 - part 1",
+        lazyProgram = measuredLazy { builder.build(day2()) },
+        inputStack = loadTextInput(2),
+        expectedResult = listOf(3937),
+        runs = 3,
+        ksplangFilename = "2-1.ksplang",
+        sourceFilenames = mapOf("gen" to "src/main/kotlin/cz/sejsel/ksplang/aoc/days/pure/Day2.kt"),
+    )
+    /*
+    val day2Part2 = AoCBenchmarkProgram(
+        name = "Day 2 - part 2",
+        lazyProgram = measuredLazy { builder.build() },
+        inputStack = loadTextInput(2),
+        expectedResult = listOf(TODO()),
+        runs = 3,
+        ksplangFilename = "2-2.ksplang",
+        sourceFilenames = mapOf("gen" to "src/main/kotlin/cz/sejsel/ksplang/aoc/days/pure/Day2.kt"),
+    )
+     */
 
     private fun loadInput(day: Int) = File("aoc26/inputs/$day.txt").readText()
 

@@ -103,6 +103,13 @@ class YoinkTests : FunSpec({
         }
     }
 
+    for (i in 0L..9L) {
+        test("yoink($i) - static") {
+            val program = builder.build(buildComplexFunction { yoink(i) })
+            runner.run(program, (1L..10L).toList()) shouldContainExactly (1L..10L).toList() + listOf(i + 1)
+        }
+    }
+
     // TODO: test yoinkDestructive
 })
 

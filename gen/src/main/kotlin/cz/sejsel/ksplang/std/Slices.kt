@@ -57,7 +57,7 @@ fun ComplexBlock.countOccurrences() = complexFunction("countOccurrences") {
  *
  * Length must be non-negative (0 is fine, the result is just 0).
  *
- * Signature `from len -> s[from:from+len) len
+ * Signature: `from len -> s[from:from+len) len`
  */
 fun ComplexBlock.yoinkSlice() = complexFunction("yoinkSlice") {
     // from len
@@ -146,6 +146,48 @@ fun ComplexBlock.copySlice() = complexFunction("copySlice") {
         // from to 0
     }
     pop(); pop(); pop()
+}
+
+/**
+ * Signature: `from len value replacement ->` all `value` in s[from:from+len) are erplaced with `replacement`
+ */
+fun ComplexBlock.replaceInSlice() = complexFunction("replaceInSlice") {
+    // from len value replacement
+    dupThird()
+    // from len value replacement len
+    ifZero(popChecked = true) { } otherwise {
+        // from len value replacement
+        doWhileNonZero {
+            // from i value replacement
+            roll(3, -1)
+            dec()
+            roll(3, 1)
+            // from i-1 value replacement
+            dupFourth()
+            dupFourth()
+            add()
+            yoink()
+            // from i-1 value replacement s[from+i-1]
+            dupThird()
+            // TODO: ability to switch out cmp function for efficiency
+            cmp()
+            ifZero(popChecked = true) {
+                // from i-1 value replacement
+                dup()
+                // from i-1 value replacement replacement
+                dupFifth()
+                dupFifth()
+                add()
+                // from i-1 value replacement replacement from+i-1
+                yeet()
+                // from i-1 value replacement;   s[from+i-1] = replacement
+            } otherwise { }
+            // from i-1 value replacement
+            dupThird()
+        }
+    }
+    // from 0 value replacement
+    pop(); pop(); pop(); pop()
 }
 
 /**
