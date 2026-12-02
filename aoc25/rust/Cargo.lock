@@ -101,5 +101,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "aoc25-8-1"
+version = "0.1.0"
+dependencies = [
+ "common",
+]
+
+[[package]]
 name = "common"
 version = "0.1.0"

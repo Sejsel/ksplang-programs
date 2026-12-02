@@ -134,6 +134,14 @@ class TranslatedWasmModule(
     val readRawFunction: ProgramFunction1To1?,
     /** Forward declaration, needs to be implemented by embedder */
     val setInputFunction: ProgramFunction2To0?,
+    /** Forward declaration, needs to be implemented by embedder */
+    val pushOutputFunction: ProgramFunction1To0?,
+    /** Forward declaration, needs to be implemented by embedder */
+    val replaceOutputFunction: ProgramFunction2To0?,
+    /** Forward declaration, needs to be implemented by embedder */
+    val getOutputSizeFunction: ProgramFunction0To1?,
+    /** Forward declaration, needs to be implemented by embedder */
+    val readOutputFunction: ProgramFunction1To1?,
 ) {
     fun KsplangProgramBuilder.installFunctions() {
         programFunctions.forEach { installFunction(it) }
@@ -149,6 +157,10 @@ class TranslatedWasmModule(
         saveRawFunction?.let { installFunction(it) }
         readRawFunction?.let { installFunction(it) }
         setInputFunction?.let { installFunction(it) }
+        readOutputFunction?.let { installFunction(it) }
+        pushOutputFunction?.let { installFunction(it) }
+        replaceOutputFunction?.let { installFunction(it) }
+        getOutputSizeFunction?.let { installFunction(it) }
     }
 
     fun getFunction(index: Int): ProgramFunctionBase? {
@@ -178,6 +190,10 @@ class ModuleTranslatorState {
     var readRawFunction: ProgramFunction1To1? = null
     var getFunctionAddressFunction: ProgramFunction1To1? = null
     var setInputFunction: ProgramFunction2To0? = null
+    var readOutputFunction: ProgramFunction1To1? = null
+    var pushOutputFunction: ProgramFunction1To0? = null
+    var replaceOutputFunction: ProgramFunction2To0? = null
+    var getOutputSizeFunction: ProgramFunction0To1? = null
 
     fun getFunctionAddressFunction(): ProgramFunction1To1 {
         // Forward declaration.
@@ -245,7 +261,7 @@ data class TranslatedFunction(
     val callInline: CallInline
 )
 
-class KsplangWasmModuleTranslator() {
+class KsplangWasmModuleTranslator {
     // TODO: Forward function declaration
     // TODO: Memory
     // TODO: Start function
@@ -333,6 +349,22 @@ class KsplangWasmModuleTranslator() {
             state.setInputFunction = it.function as ProgramFunction2To0
         }
 
+        importedFunctions["env" to "push_output"]?.let {
+            state.pushOutputFunction = it.function as ProgramFunction1To0
+        }
+
+        importedFunctions["env" to "replace_output"]?.let {
+            state.replaceOutputFunction = it.function as ProgramFunction2To0
+        }
+
+        importedFunctions["env" to "get_output_size"]?.let {
+            state.getOutputSizeFunction = it.function as ProgramFunction0To1
+        }
+
+        importedFunctions["env" to "read_output"]?.let {
+            state.readOutputFunction = it.function as ProgramFunction1To1
+        }
+
         importedFunctions["ksplang" to "max"]?.let { it.function.setBody { max2() } }
         importedFunctions["ksplang" to "u_add"]?.let { it.function.setBody { add() } }
         importedFunctions["ksplang" to "u_subabs"]?.let { it.function.setBody { subabs() } }
@@ -369,7 +401,11 @@ class KsplangWasmModuleTranslator() {
             saveRawFunction = state.saveRawFunction,
             readRawFunction = state.readRawFunction,
             isMemoryUsed = isMemoryUsed,
-            setInputFunction = state.setInputFunction
+            setInputFunction = state.setInputFunction,
+            readOutputFunction = state.readOutputFunction,
+            pushOutputFunction = state.pushOutputFunction,
+            replaceOutputFunction = state.replaceOutputFunction,
+            getOutputSizeFunction = state.getOutputSizeFunction,
         )
     }
 

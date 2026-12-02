@@ -2,7 +2,6 @@ package cz.sejsel.ksplang.wasm.chicorycomparison.instructions
 
 import com.dylibso.chicory.runtime.Store
 import com.dylibso.chicory.wasm.types.ValType
-import cz.sejsel.buildSingleModuleProgram
 import getTables
 import cz.sejsel.ksplang.DefaultKsplangRunner
 import cz.sejsel.ksplang.builder.KsplangBuilder
@@ -12,6 +11,7 @@ import cz.sejsel.ksplang.std.dup
 import cz.sejsel.ksplang.wasm.KsplangWasmModuleTranslator
 import cz.sejsel.ksplang.wasm.bitsToLong
 import cz.sejsel.ksplang.wasm.instantiateModuleFromWat
+import cz.sejsel.ksplang.wasm.runtime.buildSingleModuleProgram
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.datatest.withData
 import io.kotest.matchers.shouldBe

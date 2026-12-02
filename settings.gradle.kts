@@ -6,6 +6,7 @@ rootProject.name = "ksplang"
 include("gen")
 include("aoc24")
 include("aoc25")
+include("aoc26")
 include("bruteforce")
 include("interpreter")
 include("wasm2ksplang")

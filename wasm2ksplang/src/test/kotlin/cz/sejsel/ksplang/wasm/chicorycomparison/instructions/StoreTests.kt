@@ -1,7 +1,7 @@
 package cz.sejsel.ksplang.wasm.chicorycomparison.instructions
 
 import com.dylibso.chicory.runtime.Store
-import cz.sejsel.buildSingleModuleProgram
+import cz.sejsel.ksplang.wasm.runtime.buildSingleModuleProgram
 import cz.sejsel.ksplang.DefaultKsplangRunner
 import cz.sejsel.ksplang.builder.KsplangBuilder
 import cz.sejsel.ksplang.dsl.core.ProgramFunction2To0

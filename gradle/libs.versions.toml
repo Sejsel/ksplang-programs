@@ -1,8 +1,9 @@
 [versions]
-kotest = "6.0.3"
+kotest = "6.1.4"
 chicory = "1.4.0"
 arrow = "2.1.0"
 kotlin = "2.2.0"
+ksp = "2.3.6"
 ktor = "3.2.3"
 logback = "1.5.20"
 mockk = "1.14.5"
@@ -39,3 +40,4 @@ kotlinx-benchmark = { id = "org.jetbrains.kotlinx.benchmark", version.ref = "kot
 allopen = { id = "org.jetbrains.kotlin.plugin.allopen", version.ref = "kotlin" }
 champeau-jmh = { id = "me.champeau.jmh", version = "0.7.3" }
 kapt = { id = "org.jetbrains.kotlin.kapt", version.ref = "kotlin" }
+ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }

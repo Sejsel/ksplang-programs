@@ -82,6 +82,15 @@ class InstantiatedKsplangWasmModule(val moduleName: String, val module: Translat
     /** Function for getFunctionAddress, must have body set by the embedder. */
     fun getGetFunctionAddressFunction(): ProgramFunction1To1? = module.getFunctionAddressFunction
 
+    /** Function for pushOutput, must have body set by the embedder. */
+    fun getPushOutputFunction(): ProgramFunction1To0? = module.pushOutputFunction
+
+    fun getReadOutputFunction(): ProgramFunction1To1? = module.readOutputFunction
+
+    fun getGetOutputSizeFunction(): ProgramFunction0To1? = module.getOutputSizeFunction
+
+    fun getReplaceOutputFunction(): ProgramFunction2To0? = module.replaceOutputFunction
+
     fun getSaveRawFunction(): ProgramFunction2To0? = module.saveRawFunction
     fun getReadRawFunction(): ProgramFunction1To1? = module.readRawFunction
 

@@ -1,7 +1,7 @@
 package cz.sejsel.ksplang.benchmarks
 
 import com.dylibso.chicory.runtime.Store
-import cz.sejsel.buildSingleModuleProgram
+import cz.sejsel.ksplang.wasm.runtime.buildSingleModuleProgram
 import cz.sejsel.ksplang.builder.KsplangBuilder
 import cz.sejsel.ksplang.dsl.core.ComplexBlock
 import cz.sejsel.ksplang.dsl.core.ProgramFunction0To1

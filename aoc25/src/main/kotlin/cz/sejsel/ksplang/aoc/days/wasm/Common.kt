@@ -1,7 +1,7 @@
 package cz.sejsel.ksplang.aoc.days.wasm
 
 import com.dylibso.chicory.runtime.Store
-import cz.sejsel.buildSingleModuleProgram
+import cz.sejsel.ksplang.wasm.runtime.buildSingleModuleProgram
 import cz.sejsel.ksplang.dsl.core.KsplangProgram
 import cz.sejsel.ksplang.dsl.core.ProgramFunction0To1
 import cz.sejsel.ksplang.dsl.core.call

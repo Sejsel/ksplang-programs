@@ -1,8 +1,8 @@
 package cz.sejsel.ksplang.wasm
 
 import com.dylibso.chicory.runtime.Memory
-import cz.sejsel.MemoryChunk
-import cz.sejsel.MemoryChunker
+import cz.sejsel.ksplang.wasm.runtime.MemoryChunk
+import cz.sejsel.ksplang.wasm.runtime.MemoryChunker
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.collections.shouldHaveSize
 import io.kotest.matchers.shouldBe

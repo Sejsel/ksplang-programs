@@ -22,6 +22,14 @@ unsafe extern "C" {
     fn _read_raw_i64(index: usize) -> i64;
     #[link_name = "set_input"]
     fn _set_input(value: i64, index: u32);
+    #[link_name = "push_output"]
+    fn _push_output(value: i64);
+    #[link_name = "replace_outupt"]
+    fn _replace_output(value: i64, index: usize);
+    #[link_name = "get_output_size"]
+    fn _output_size() -> u32;
+    #[link_name = "read_output"]
+    fn _read_output(index: usize) -> i64;
 }
 
 pub fn input_size() -> u32 {

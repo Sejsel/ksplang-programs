@@ -23,7 +23,7 @@ const POWERS_OF_TEN: [i64; 15] = [
 
 #[unsafe(no_mangle)]
 pub extern "C" fn solve() -> RawI64 {
-    let mut input_pos = 0;
+    let mut input_pos: u32 = 0;
     let mut result = RawI64::new(0);
     let input_size = input_size();
     // replace final line break with comma so we don't need to special case that
@@ -61,7 +61,7 @@ fn is_invalid(value: RawI64, powers_of_ten: &RawFastArray) -> bool {
         let mut remaining = value / power_of_ten.into();
         for _ in 0..(part_count - 1) {
             let current_part = remaining % power_of_ten.into();
-            if current_part != prev_part {
+            if current_part.subabs(prev_part) != 0.into() {
                 continue 'outer
             }
             remaining = remaining / power_of_ten.into();
